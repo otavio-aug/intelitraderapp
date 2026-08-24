@@ -12,3 +12,5 @@ cd C:\Users\otv\AndroidStudioProjects\intelitraderapp
 adb push app/customBuild/Debug/x86/wppmonitor /data/local/tmp/
 adb shell chmod +x /data/local/tmp/wppmonitor
 adb shell /data/local/tmp/wppmonitor
+
+Completei a etapa 2, ação A. Amanhã espero terminar o restante.
