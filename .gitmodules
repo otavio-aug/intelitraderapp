@@ -1,0 +1,3 @@
+[submodule "app/src/main/cpp/libs/hiredis"]
+	path = app/src/main/cpp/libs/hiredis
+	url = https://github.com/redis/hiredis.git
