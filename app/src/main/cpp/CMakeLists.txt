@@ -1,0 +1,74 @@
+cmake_minimum_required(VERSION 3.22.1)
+
+project("intelitraderapp")
+
+# ---------- hiredis (static lib) ----------
+add_library(
+        hiredis
+        STATIC
+        libs/hiredis/alloc.c
+        libs/hiredis/net.c
+        libs/hiredis/hiredis.c
+        libs/hiredis/sds.c
+        libs/hiredis/read.c
+        libs/hiredis/async.c
+)
+
+target_include_directories(
+        hiredis
+        PUBLIC
+        "${CMAKE_CURRENT_SOURCE_DIR}/libs/hiredis"
+)
+
+# ---------- sqlite3 (static lib) ----------
+add_library(
+        sqlite
+        STATIC
+        libs/sqlite3.c
+)
+
+target_include_directories(
+        sqlite
+        PUBLIC
+        "${CMAKE_CURRENT_SOURCE_DIR}/libs"
+)
+
+# ---------- shared lib usada pelo app Android ----------
+add_library(
+        ${CMAKE_PROJECT_NAME}
+        SHARED
+        dbmanager.cpp
+        monitor.cpp
+        redisclient.cpp
+)
+
+target_link_libraries(
+        ${CMAKE_PROJECT_NAME}
+        PRIVATE
+        android
+        log
+        sqlite
+        hiredis
+)
+
+# ---------- executável standalone (monitor via CLI) ----------
+add_executable(
+        wppmonitor
+        monitor.cpp
+        dbmanager.cpp
+        redisclient.cpp
+)
+
+target_link_libraries(
+        wppmonitor
+        PRIVATE
+        sqlite
+        hiredis
+)
+
+set_target_properties(
+        wppmonitor
+        PROPERTIES
+        RUNTIME_OUTPUT_DIRECTORY
+        "${CMAKE_CURRENT_LIST_DIR}/../../../customBuild/${CMAKE_BUILD_TYPE}/${ANDROID_ABI}"
+)
