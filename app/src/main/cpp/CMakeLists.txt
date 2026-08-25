@@ -70,5 +70,5 @@ set_target_properties(
         wppmonitor
         PROPERTIES
         RUNTIME_OUTPUT_DIRECTORY
-        "${CMAKE_CURRENT_LIST_DIR}/../../../customBuild/${CMAKE_BUILD_TYPE}/${ANDROID_ABI}"
+        "${CMAKE_CURRENT_LIST_DIR}/../../../build/${CMAKE_BUILD_TYPE}/${ANDROID_ABI}"
 )
