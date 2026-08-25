@@ -1,0 +1,26 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Android: Build, Install & Debug",
+            "type": "android",
+            "request": "launch",
+            "appSrcRoot": "${workspaceFolder}/app/src/main",
+            "apkFile": "${workspaceFolder}/app/build/outputs/apk/debug/app-debug.apk",
+            "launchActivity": "com.example.intelitraderapp.MainActivity",
+            "adbSocket": "localhost:5037",
+            "autoStartADB": true,
+            "targetDevice": "${command:PickAndroidDevice}",
+            "preLaunchTask": "Android: Build Debug APK"
+        },
+        {
+            "name": "Android: Attach to Running App",
+            "type": "android",
+            "request": "attach",
+            "appSrcRoot": "${workspaceFolder}/app/src/main",
+            "adbSocket": "localhost:5037",
+            "targetDevice": "${command:PickAndroidDevice}",
+            "processId": "${command:PickAndroidProcess}"
+        }
+    ]
+}

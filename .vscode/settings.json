@@ -1,0 +1,56 @@
+{
+    "java.jdt.ls.java.home": "C:\\Users\\otv\\.vscode\\extensions\\redhat.java-1.55.0-win32-x64\\jre\\21.0.11-win32-x86_64",
+    "java.import.gradle.java.home": "C:\\Users\\otv\\.vscode\\extensions\\redhat.java-1.55.0-win32-x64\\jre\\21.0.11-win32-x86_64",
+    "java.import.gradle.enabled": true,
+    "java.configuration.updateBuildConfiguration": "automatic",
+    "java.configuration.runtimes": [
+        {
+            "name": "JavaSE-21",
+            "path": "C:\\Users\\otv\\.vscode\\extensions\\redhat.java-1.55.0-win32-x64\\jre\\21.0.11-win32-x86_64",
+            "default": true
+        }
+    ],
+    "gradle.java.home": "C:\\Users\\otv\\.vscode\\extensions\\redhat.java-1.55.0-win32-x64\\jre\\21.0.11-win32-x86_64",
+    "gradle.nestedProjects": true,
+    "android-dev-ext.appSourceRoot": "app/src/main",
+    "android-dev-ext.languageSupport": false,
+    "cmake.configureOnOpen": false,
+    "C_Cpp.intelliSenseEngine": "default",
+    "C_Cpp.default.compileCommands": "${workspaceFolder}/app/.cxx/tools/debug/arm64-v8a/compile_commands.json",
+    "C_Cpp.default.compilerPath": "C:\\Users\\otv\\AppData\\Local\\Android\\Sdk\\ndk\\28.2.13676358\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang++.exe",
+    "terminal.integrated.env.windows": {
+        "JAVA_HOME": "C:\\Users\\otv\\.vscode\\extensions\\redhat.java-1.55.0-win32-x64\\jre\\21.0.11-win32-x86_64",
+        "ANDROID_HOME": "C:\\Users\\otv\\AppData\\Local\\Android\\Sdk",
+        "ANDROID_SDK_ROOT": "C:\\Users\\otv\\AppData\\Local\\Android\\Sdk",
+        "PATH": "C:\\Users\\otv\\.vscode\\extensions\\redhat.java-1.55.0-win32-x64\\jre\\21.0.11-win32-x86_64\\bin;C:\\Users\\otv\\AppData\\Local\\Android\\Sdk\\platform-tools;C:\\Users\\otv\\AppData\\Local\\Android\\Sdk\\emulator;${env:PATH}"
+    },
+    "files.exclude": {
+        "**/.gradle": true,
+        "**/.cxx": true,
+        "**/build": true
+    },
+    "search.exclude": {
+        "**/.gradle": true,
+        "**/.cxx": true,
+        "**/build": true
+    },
+    "[cpp]": {
+        "editor.formatOnSave": true,
+        "editor.formatOnPaste": true,
+        "editor.insertSpaces": true,
+        "editor.tabSize": 4,
+        "editor.detectIndentation": false
+    },
+     "[c]": {
+        "editor.defaultFormatter": "ms-vscode.cpptools",
+        "editor.formatOnSave": true,
+        "editor.formatOnPaste": true,
+        "editor.insertSpaces": true,
+        "editor.tabSize": 4,
+        "editor.detectIndentation": false
+    },
+
+    "files.eol": "\n",
+    "files.insertFinalNewline": true,
+    "files.trimTrailingWhitespace": true
+}

@@ -16,6 +16,7 @@ struct ContactCommand {
     std::string number;
 };
 
+inline constexpr const char* WAL_FILENAME = "msgstore.db-wal";
 inline constexpr const char* WHATSAPP_DB_FOLDER_DIR = "/data/data/com.whatsapp/databases/";
 inline constexpr const char* REDIS_HOST = "127.0.0.1";
 inline constexpr int REDIS_PORT = 6379;

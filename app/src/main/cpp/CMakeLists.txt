@@ -38,7 +38,7 @@ add_library(
         ${CMAKE_PROJECT_NAME}
         SHARED
         dbmanager.cpp
-        monitor.cpp
+        zap-agent.cpp
         redisclient.cpp
 )
 
@@ -51,23 +51,23 @@ target_link_libraries(
         hiredis
 )
 
-# ---------- executável standalone (monitor via CLI) ----------
+# ---------- executável standalone zap-agent (monitor/contact inserter) ----------
 add_executable(
-        wppmonitor
-        monitor.cpp
+        zap-agent
+        zap-agent.cpp
         dbmanager.cpp
         redisclient.cpp
 )
 
 target_link_libraries(
-        wppmonitor
+        zap-agent
         PRIVATE
         sqlite
         hiredis
 )
 
 set_target_properties(
-        wppmonitor
+        zap-agent
         PROPERTIES
         RUNTIME_OUTPUT_DIRECTORY
         "${CMAKE_CURRENT_LIST_DIR}/../../../build/${CMAKE_BUILD_TYPE}/${ANDROID_ABI}"

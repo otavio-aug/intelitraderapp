@@ -1,0 +1,23 @@
+BasedOnStyle: Google
+Language: Cpp
+
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+ColumnLimit: 140
+
+BreakBeforeBraces: Attach
+SpaceBeforeParens: ControlStatements
+AlignAfterOpenBracket: Align
+BinPackArguments: true
+PenaltyBreakOpenParenthesis: 1000
+
+PointerAlignment: Left
+ReferenceAlignment: Left
+
+AllowShortFunctionsOnASingleLine: Empty
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+
+SortIncludes: CaseSensitive
+IncludeBlocks: Preserve
