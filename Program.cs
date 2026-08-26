@@ -1,41 +1,50 @@
+using StackExchange.Redis;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+string RedisConnection = builder.Configuration.GetSection("Redis:ConnectionString").Value ?? "localhost:6379";
+builder.Services.AddSingleton<IConnectionMultiplexer>(ConnectionMultiplexer.Connect(RedisConnection));
+
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
 
-app.UseHttpsRedirection();
+app.UseHttpsRedirection();       
 
-var summaries = new[]
-{
-    "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-};
+app.MapGet("/", () => "Hello World!");
 
-app.MapGet("/weatherforecast", () =>
-{
-    var forecast =  Enumerable.Range(1, 5).Select(index =>
-        new WeatherForecast
-        (
-            DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-            Random.Shared.Next(-20, 55),
-            summaries[Random.Shared.Next(summaries.Length)]
-        ))
-        .ToArray();
-    return forecast;
-})
-.WithName("GetWeatherForecast");
+app.MapPost("/contacts", async(CreateContactRequest request, IConnectionMultiplexer redis) => {
+    if (string.IsNullOrWhiteSpace(request.Name) || string.IsNullOrWhiteSpace(request.Number)) {
+        return Results.BadRequest("Name and Number are required and must be valid.");
+    }
+
+    string commandId = Guid.NewGuid().ToString();
+    NameValueEntry[] entries = 
+    [
+        new NameValueEntry("commandid", commandId),
+        new NameValueEntry("name", request.Name),
+        new NameValueEntry("number", request.Number),
+        new NameValueEntry("requestedat", DateTimeOffset.UtcNow.ToUnixTimeMilliseconds())
+    ];
+
+    var db = redis.GetDatabase();
+    RedisValue entryId = await db.StreamAddAsync("android:contacts", entries);
+
+    return Results.Accepted(value: new {
+        commandId,
+        streamEntryId = entryId.ToString(),
+        name = request.Name,
+        number = request.Number
+    });
+});
 
 app.Run();
 
-record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
-{
-    public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
-}
+public sealed record CreateContactRequest(
+    string Name,
+    string Number);
