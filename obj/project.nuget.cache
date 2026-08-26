@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "dgSpecHash": "YEbA9sIRRmc=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\otv\\Desktop\\intelitraderconsumer\\RedisQueueServer\\RedisQueueServer.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\otv\\.nuget\\packages\\microsoft.aspnetcore.openapi\\10.0.11\\microsoft.aspnetcore.openapi.10.0.11.nupkg.sha512",
+    "C:\\Users\\otv\\.nuget\\packages\\microsoft.openapi\\2.7.5\\microsoft.openapi.2.7.5.nupkg.sha512",
+    "C:\\Users\\otv\\.nuget\\packages\\respite\\3.1.31\\respite.3.1.31.nupkg.sha512",
+    "C:\\Users\\otv\\.nuget\\packages\\stackexchange.redis\\3.1.31\\stackexchange.redis.3.1.31.nupkg.sha512",
+    "C:\\Users\\otv\\.nuget\\packages\\system.io.hashing\\10.0.5\\system.io.hashing.10.0.5.nupkg.sha512"
+  ],
+  "logs": []
+}
