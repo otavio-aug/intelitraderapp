@@ -1,20 +1,18 @@
-#include <string>
 #include <iostream>
 #include <stdexcept>
+#include <string>
 
 #include "dbmanager.h"
 
 DBManager::DBManager() {
     std::string dbPath = std::string(WHATSAPP_DB_FOLDER_DIR) + "/msgstore.db";
     if (sqlite3_open_v2(dbPath.c_str(), &db, SQLITE_OPEN_READONLY, nullptr) != SQLITE_OK) {
-         if (db != nullptr) {
-             sqlite3_close(db);
-             db = nullptr;
-             std::string error = db ? sqlite3_errmsg(db) : "Unrecognized";
-             throw std::runtime_error(
-                     "Cannot establish database connection at path  " + error
-             );
-         }
+        if (db != nullptr) {
+            sqlite3_close(db);
+            db = nullptr;
+            std::string error = db ? sqlite3_errmsg(db) : "Unrecognized";
+            throw std::runtime_error("Cannot establish database connection at path  " + error);
+        }
     }
 }
 
@@ -42,8 +40,7 @@ void DBManager::initializeLastId() {
 }
 
 std::string getTextColumn(sqlite3_stmt* statement, int column) {
-    const unsigned char* value =
-            sqlite3_column_text(statement, column);
+    const unsigned char* value = sqlite3_column_text(statement, column);
 
     if (value == nullptr) {
         return {};
@@ -80,17 +77,13 @@ std::vector<WhatsAppMessage> DBManager::findMessagesAfter() {
     while (sqlite3_step(statement) == SQLITE_ROW) {
         auto id = sqlite3_column_int64(statement, 0);
 
-        WhatsAppMessage message{
-                .id = id,
-                .text = getTextColumn(statement, 1),
-                .timestamp = sqlite3_column_int64(statement, 2),
-                .fromMe = sqlite3_column_int(statement, 3) != 0,
-                .remoteId = getTextColumn(statement, 4)
-        };
+        WhatsAppMessage message{.id = id,
+                                .text = getTextColumn(statement, 1),
+                                .timestamp = sqlite3_column_int64(statement, 2),
+                                .fromMe = sqlite3_column_int(statement, 3) != 0,
+                                .remoteId = getTextColumn(statement, 4)};
 
         messages.push_back(std::move(message));
-
-
 
         lastProcessedId = id;
     }

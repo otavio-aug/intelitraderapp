@@ -1,22 +1,16 @@
+#include <sys/wait.h>
+#include <unistd.h>
+#include <iostream>
 #include <stdexcept>
 #include <string>
-#include <unistd.h>
-#include <sys/wait.h>
-#include <iostream>
-
 
 #include "androidcontroller.h"
-#include "dbmanager.h"
-#include "redisclient.h"
 
 std::string AndroidController::executeContentCommand(const std::vector<std::string>& arguments) {
     int outputPipe[2];
 
     if (pipe(outputPipe) == -1) {
-        throw std::runtime_error(
-                "Pipe error: " +
-                std::string(std::strerror(errno))
-        );
+        throw std::runtime_error("Pipe error: " + std::string(std::strerror(errno)));
     }
 
     pid_t pid = fork();
@@ -25,9 +19,7 @@ std::string AndroidController::executeContentCommand(const std::vector<std::stri
         close(outputPipe[0]);
         close(outputPipe[1]);
 
-        throw std::runtime_error(
-                "Cannot create process."
-        );
+        throw std::runtime_error("Cannot create process.");
     }
 
     if (pid == 0) {
@@ -41,14 +33,10 @@ std::string AndroidController::executeContentCommand(const std::vector<std::stri
         std::vector<char*> argv;
         argv.reserve(arguments.size() + 2);
 
-        argv.push_back(
-                const_cast<char*>("/system/bin/content")
-        );
+        argv.push_back(const_cast<char*>("/system/bin/content"));
 
         for (const auto& argument : arguments) {
-            argv.push_back(
-                    const_cast<char*>(argument.c_str())
-            );
+            argv.push_back(const_cast<char*>(argument.c_str()));
         }
 
         argv.push_back(nullptr);
@@ -61,11 +49,7 @@ std::string AndroidController::executeContentCommand(const std::vector<std::stri
     char buffer[512];
 
     while (true) {
-        ssize_t bytesRead = read(
-                outputPipe[0],
-                buffer,
-                sizeof(buffer)
-        );
+        ssize_t bytesRead = read(outputPipe[0], buffer, sizeof(buffer));
 
         if (bytesRead > 0) {
             output.append(buffer, bytesRead);
@@ -85,22 +69,15 @@ std::string AndroidController::executeContentCommand(const std::vector<std::stri
     waitpid(pid, &status, 0);
 
     if (!WIFEXITED(status) || WEXITSTATUS(status) != 0) {
-        throw std::runtime_error(
-                "Content failed: " + output
-        );
+        throw std::runtime_error("Content failed: " + output);
     }
 
     return output;
 }
 
 std::string AndroidController::getLatestRawContactId() const {
-    std::string output = executeContentCommand({"query",
-                                                "--uri",
-                                                "content://com.android.contacts/raw_contacts",
-                                                "--projection",
-                                                "_id",
-                                                "--sort",
-                                                "_id DESC"});
+    std::string output = executeContentCommand({"query", "--uri", "content://com.android.contacts/raw_contacts", "--projection", "_id",
+                                                "--sort", "_id DESC"});
 
     constexpr const char* marker = "_id=";
 
@@ -112,15 +89,9 @@ std::string AndroidController::getLatestRawContactId() const {
 
     start += std::strlen(marker);
 
-    std::size_t end = output.find_first_not_of(
-            "0123456789",
-            start
-    );
+    std::size_t end = output.find_first_not_of("0123456789", start);
 
-    std::string id = output.substr(
-            start,
-            end - start
-    );
+    std::string id = output.substr(start, end - start);
 
     if (id.empty()) {
         throw std::runtime_error(output);
@@ -132,50 +103,27 @@ std::string AndroidController::getLatestRawContactId() const {
 void AndroidController::insertContact(const std::string& name, const std::string& number) {
     // os dados vindo do redis não são tratados, isso aqui pode gerar falhas de segurança extremamente graves
     if (name.empty() || number.empty()) {
-        throw std::invalid_argument(
-                "No number or name."
-        );
+        throw std::invalid_argument("No number or name.");
     }
-    executeContentCommand({"insert",
-                           "--uri",
-                           "content://com.android.contacts/raw_contacts",
-                           "--bind",
-                           "account_type:n:",
-                           "--bind",
+    executeContentCommand({"insert", "--uri", "content://com.android.contacts/raw_contacts", "--bind", "account_type:n:", "--bind",
                            "account_name:n:"});
 
     std::string rawContactId = this->getLatestRawContactId();
 
-    //insert name
-    executeContentCommand({"insert",
-                           "--uri",
-                           "content://com.android.contacts/data",
-                           "--bind",
-                           "raw_contact_id:l:" + rawContactId,
-                           "--bind",
-                           "mimetype:s:vnd.android.cursor.item/name",
-                           "--bind",
-                           "data1:s:" + name});
-    //insert number
-    executeContentCommand({"insert",
-                           "--uri",
-                           "content://com.android.contacts/data",
-                           "--bind",
-                           "raw_contact_id:l:" + rawContactId,
-                           "--bind",
-                           "mimetype:s:vnd.android.cursor.item/phone_v2",
-                           "--bind",
-                           "data1:s:" + number,
-                           "--bind",
-                           "data2:i:2"});
+    // insert name
+    executeContentCommand({"insert", "--uri", "content://com.android.contacts/data", "--bind", "raw_contact_id:l:" + rawContactId, "--bind",
+                           "mimetype:s:vnd.android.cursor.item/name", "--bind", "data1:s:" + name});
+    // insert number
+    executeContentCommand({"insert", "--uri", "content://com.android.contacts/data", "--bind", "raw_contact_id:l:" + rawContactId, "--bind",
+                           "mimetype:s:vnd.android.cursor.item/phone_v2", "--bind", "data1:s:" + number, "--bind", "data2:i:2"});
 
     std::cout << "New contact: " << name << " - " << number << std::endl;
 }
 
-void AndroidController::processNewMessages(DBManager &database, RedisClient &redis) {
-  auto messages = database.findMessagesAfter();
+void AndroidController::processNewMessages(DBManager& database, RedisClient& redis) {
+    auto messages = database.findMessagesAfter();
 
-  for (const auto &message : messages) {
-    redis.publishMessage(message);
-  }
+    for (const auto& message : messages) {
+        redis.publishMessage(message);
+    }
 }

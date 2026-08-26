@@ -17,51 +17,6 @@
             ]
         },
         {
-            "label": "Android: Install Debug APK",
-            "type": "process",
-            "command": "${workspaceFolder}\\gradlew.bat",
-            "args": [
-                ":app:installDebug"
-            ],
-            "problemMatcher": [
-                "$gradle"
-            ]
-        },
-        {
-            "label": "Android: Unit Tests",
-            "type": "process",
-            "command": "${workspaceFolder}\\gradlew.bat",
-            "args": [
-                ":app:testDebugUnitTest"
-            ],
-            "group": "test",
-            "problemMatcher": [
-                "$gradle"
-            ]
-        },
-        {
-            "label": "Android: Connected Tests",
-            "type": "process",
-            "command": "${workspaceFolder}\\gradlew.bat",
-            "args": [
-                ":app:connectedDebugAndroidTest"
-            ],
-            "group": "test",
-            "problemMatcher": [
-                "$gradle"
-            ]
-        },
-        {
-            "label": "Android: Logcat",
-            "type": "process",
-            "command": "C:\\Users\\otv\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
-            "args": [
-                "logcat"
-            ],
-            "isBackground": true,
-            "problemMatcher": []
-        },
-        {
             "label": "Android: Clean",
             "type": "process",
             "command": "${workspaceFolder}\\gradlew.bat",
@@ -73,14 +28,28 @@
             ]
         },
         {
-            "label": "Formatar projeto C++ (Windows/clang)",
+            "label": "Workspace: Format project (Windows/clang)",
             "type": "shell",
             "command": "powershell",
             "args": [
                 "-ExecutionPolicy",
                 "Bypass",
                 "-File",
-                "${workspaceFolder}/format.ps1"
+                "${workspaceFolder}/scripts/format.ps1"
+            ],
+            "problemMatcher": [],
+            "group": "build"
+        },
+
+        {
+            "label": "Workspace: Compile and run",
+            "type": "shell",
+            "command": "powershell",
+            "args": [
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/scripts/autorun.ps1"
             ],
             "problemMatcher": [],
             "group": "build"

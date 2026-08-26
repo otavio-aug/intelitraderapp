@@ -34,27 +34,29 @@ target_include_directories(
 )
 
 # ---------- shared lib usada pelo app Android ----------
-add_library(
-        ${CMAKE_PROJECT_NAME}
-        SHARED
-        dbmanager.cpp
-        zap-agent.cpp
-        redisclient.cpp
-)
+# add_library(
+#         ${CMAKE_PROJECT_NAME}
+#         SHARED
+#         dbmanager.cpp
+#         zap-agent.cpp
+#         redisclient.cpp
+#         androidcontroller.cpp
+# )
 
-target_link_libraries(
-        ${CMAKE_PROJECT_NAME}
-        PRIVATE
-        android
-        log
-        sqlite
-        hiredis
-)
+# target_link_libraries(
+#         ${CMAKE_PROJECT_NAME}
+#         PRIVATE
+#         android
+#         log
+#         sqlite
+#         hiredis
+# )
 
 # ---------- executável standalone zap-agent (monitor/contact inserter) ----------
 add_executable(
         zap-agent
         zap-agent.cpp
+        androidcontroller.cpp
         dbmanager.cpp
         redisclient.cpp
 )

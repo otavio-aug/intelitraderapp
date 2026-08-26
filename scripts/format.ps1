@@ -31,10 +31,18 @@ $extensions = @(
     "*.hpp"
 )
 
+$libsDirectory = Join-Path $sourceDirectory "libs"
+
 $files = Get-ChildItem $sourceDirectory `
     -Recurse `
     -File `
-    -Include $extensions
+    -Include $extensions |
+    Where-Object {
+        -not $_.FullName.StartsWith(
+            $libsDirectory + [System.IO.Path]::DirectorySeparatorChar,
+            [System.StringComparison]::OrdinalIgnoreCase
+        )
+    }
 
 if ($files.Count -eq 0) {
     Write-Host "No C/C++ files found."

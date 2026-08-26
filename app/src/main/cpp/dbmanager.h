@@ -1,13 +1,14 @@
 #pragma once
 
-#include "libs/sqlite3.h"
 #include "definitions.h"
+#include "libs/sqlite3.h"
 
 class DBManager {
-private:
+   private:
     sqlite3* db = nullptr;
     sqlite3_int64 lastProcessedId = 0;
-public:
+
+   public:
     DBManager();
     ~DBManager();
 
@@ -17,6 +18,4 @@ public:
 
     DBManager(const DBManager&) = delete;
     DBManager& operator=(const DBManager&) = delete;
-
-
 };
