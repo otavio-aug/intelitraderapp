@@ -1,3 +1,4 @@
+using RedisQueueServer;
 using StackExchange.Redis;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -7,10 +8,11 @@ builder.Services.AddSingleton<IConnectionMultiplexer>(ConnectionMultiplexer.Conn
 
 builder.Services.AddOpenApi();
 
+builder.Services.AddHostedService<RedisMessageWorker>();
+
 var app = builder.Build();
 
-if (app.Environment.IsDevelopment())
-{
+if (app.Environment.IsDevelopment()) {
     app.MapOpenApi();
 }
 
@@ -33,7 +35,7 @@ app.MapPost("/contacts", async(CreateContactRequest request, IConnectionMultiple
     ];
 
     var db = redis.GetDatabase();
-    RedisValue entryId = await db.StreamAddAsync("android:contacts", entries);
+    RedisValue entryId = await db.StreamAddAsync("contacts:commands", entries);
 
     return Results.Accepted(value: new {
         commandId,

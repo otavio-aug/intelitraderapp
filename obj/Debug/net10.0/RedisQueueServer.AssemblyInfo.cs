@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("RedisQueueServer")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+bdcc9e76eb3f40b41351ec5e0e00286cf6e9a902")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5a72da275309897256f76a261507c63c7cfae822")]
 [assembly: System.Reflection.AssemblyProductAttribute("RedisQueueServer")]
 [assembly: System.Reflection.AssemblyTitleAttribute("RedisQueueServer")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
