@@ -85,30 +85,6 @@ Write-Host "Latest executable: $($executable.Name)" -ForegroundColor Cyan
 Write-Host "Last modified: $($executable.LastWriteTime)" -ForegroundColor DarkGray
 Write-Host ""
 
-# Check whether the ADB server is listening on its default port.
-$adbServer = Get-NetTCPConnection `
-    -LocalPort 5037 `
-    -State Listen `
-    -ErrorAction SilentlyContinue
-
-if (-not $adbServer) {
-    $response = Read-Host "The ADB server is not running. Start it now? [Y/n]"
-
-    if ([string]::IsNullOrWhiteSpace($response) -or $response -match "^[Yy]$") {
-        Write-Host "Starting the ADB server..." -ForegroundColor Yellow
-
-        & adb start-server
-
-        if ($LASTEXITCODE -ne 0) {
-            Stop-WithError "Failed to start the ADB server."
-        }
-    }
-    else {
-        Write-Host "Operation cancelled."
-        exit 0
-    }
-}
-
 # Find connected and authorized devices.
 $devices = @(
     & adb devices |

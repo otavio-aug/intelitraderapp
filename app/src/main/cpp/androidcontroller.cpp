@@ -101,7 +101,7 @@ std::string AndroidController::getLatestRawContactId() const {
 }
 
 void AndroidController::insertContact(const std::string& name, const std::string& number) {
-    // os dados vindo do redis não são tratados, isso aqui pode gerar falhas de segurança extremamente graves
+    // os dados que vem do redis não são tratados, isso aqui pode gerar falhas de segurança extremamente graves
     if (name.empty() || number.empty()) {
         throw std::invalid_argument("No number or name.");
     }
